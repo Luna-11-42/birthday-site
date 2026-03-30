@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Alien 👀</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b0c1a;
+  color: white;
+  overflow: hidden;
+}
+
+/* pages */
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  transition: 0.5s;
+}
+
+.active {
+  display: flex;
+}
+
+/* button */
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff4da6;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* gift */
+.gift {
+  width: 150px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.gift:hover {
+  transform: scale(1.1);
+}
+
+/* letter */
+.letter {
+  background: url('letter.jpg') center/cover;
+  padding: 40px;
+  border-radius: 15px;
+  max-width: 500px;
+  color: black;
+}
+
+/* floating images */
+.float-img {
+  position: absolute;
+  width: 100px;
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+/* corners */
+.corner {
+  position: absolute;
+  width: 60px;
+}
+.top-left { top: 10px; left: 10px; }
+.top-right { top: 10px; right: 10px; }
+.bottom-left { bottom: 10px; left: 10px; }
+.bottom-right { bottom: 10px; right: 10px; }
+
+</style>
+</head>
+
+<body>
+
+<!-- 1 START -->
+<div class="page active" id="p1">
+  <h1>Click to start 👀</h1>
+  <button onclick="next(2)">Start</button>
+</div>
+
+<!-- 2 MESSAGE -->
+<div class="page" id="p2">
+  <h2>A small gift for you…</h2>
+  <button onclick="next(3)">Next →</button>
+</div>
+
+<!-- 3 GIFT -->
+<div class="page" id="p3">
+  <h2>Open it… let’s see if you like it or not 👀</h2>
+  <img src="gift.png" class="gift" onclick="next(4)">
+</div>
+
+<!-- 4 LETTER -->
+<div class="page" id="p4">
+  <div class="letter">
+    <h2>Happy Birthday, Mr. Aliennnnnn 👀✨</h2>
+    <p>
+    I don’t usually say things like this, but it’s really nice to see how far you’ve come.<br><br>
+    From building SMPs to earning from it and getting your own laptop… that’s honestly impressive.<br><br>
+    Keep building, keep growing… and don’t forget to flex a little 😏<br><br>
+    More wins, less stress, and more legendary builds 👀✨
+    </p>
+  </div>
+  <button onclick="next(5)">Next →</button>
+</div>
+
+<!-- 5 FINAL -->
+<div class="page" id="p5">
+
+  <!-- corner pixels -->
+  <img src="pixel-heart.png" class="corner top-left">
+  <img src="pixel-flower.png" class="corner top-right">
+  <img src="crown.png" class="corner bottom-left">
+  <img src="sword.png" class="corner bottom-right">
+
+  <h2>Keep building your world…</h2>
+  <p>It’s becoming something really amazing</p>
+
+  <!-- floating images -->
+  <img src="img1.jpg" class="float-img" style="top:20%; left:10%;">
+  <img src="img2.jpg" class="float-img" style="top:60%; left:20%;">
+  <img src="img3.jpg" class="float-img" style="top:30%; right:15%;">
+  <img src="img4.jpg" class="float-img" style="top:70%; right:10%;">
+
+  <p style="position:absolute; bottom:20px;">
+    – Someone who admires you 👀💗
+  </p>
+
+</div>
+
+<script>
+function next(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('p' + page).classList.add('active');
+}
+</script>
+
+</body>
+</html>
